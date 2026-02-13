@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Sister is Pretty</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #ff4e8a;
+        }
+
+        .english {
+            font-size: 22px;
+            margin: 15px 0;
+        }
+
+        .japanese {
+            font-size: 24px;
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 25px;
+            background: #ff4e8a;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e84375;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💖 My Sister is So Pretty 💖</h1>
+        
+        <p class="english">My sister is so pretty.</p>
+        <p class="japanese">私の姉はとてもきれいです。</p>
+
+        <div class="buttons">
+            <button onclick="speakEnglish()">🔊 English Audio</button>
+            <button onclick="speakJapanese()">🔊 Japanese Audio</button>
+        </div>
+    </div>
+
+    <script>
+        function speakEnglish() {
+            let text = "My sister is so pretty.";
+            let speech = new SpeechSynthesisUtterance(text);
+            speech.lang = "en-US";
+            speech.rate = 1;
+            speech.pitch = 1;
+            window.speechSynthesis.speak(speech);
+        }
+
+        function speakJapanese() {
+            let text = "私の姉はとてもきれいです。";
+            let speech = new SpeechSynthesisUtterance(text);
+            speech.lang = "ja-JP";
+            speech.rate = 1;
+            speech.pitch = 1;
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+</body>
+</html>
